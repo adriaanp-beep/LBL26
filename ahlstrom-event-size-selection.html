@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Outfit Sizes - Ahlstrom Cycling Event</title>
+    <link href="https://fonts.cdnfonts.com/css/hurme-geometric-sans-1" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hurme Geometric Sans 1', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #682E6C 0%, #F05323 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #682E6C;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h2 {
+            color: #682E6C;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-section h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: #682E6C;
+            margin-right: 10px;
+        }
+
+        .size-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .size-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #682E6C;
+        }
+
+        .size-item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .size-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .size-item-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        .size-selectors {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .size-selector-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .size-selector-row label {
+            min-width: 80px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .size-selector-row select {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .size-selector-row select:focus {
+            outline: none;
+            border-color: #682E6C;
+        }
+
+        .size-selector-row select:hover {
+            border-color: #682E6C;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #682E6C 0%, #F05323 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(104, 46, 108, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(104, 46, 108, 0.6);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .back-button {
+            background: white;
+            color: #682E6C;
+            border: 2px solid #682E6C;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 15px;
+        }
+
+        .back-button:hover {
+            background: #682E6C;
+            color: white;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-message h3 {
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #fff5f5;
+            border-left: 4px solid #682E6C;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .size-selector-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .size-selector-row label {
+                min-width: auto;
+            }
+
+            .size-selector-row select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Select Outfit Sizes</h1>
+            <p>Step 2 of 2</p>
+        </div>
+
+        <div class="info-box">
+            Please select the size for each item you've ordered. If you ordered multiple quantities of the same item, specify the size for each one.
+        </div>
+
+        <form id="sizeSelectionForm">
+            <div class="form-section">
+                <h2>Your Selected Items</h2>
+                <div id="sizeItemsContainer" class="size-items">
+                    <!-- Size selectors will be dynamically generated here -->
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="button" class="back-button" onclick="goBack()">← Back</button>
+                <button type="submit">Next Step: Verify Registration</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Size options for different item types (Kalas classification)
+        const sizeOptions = {
+            jersey: ['0/XXS', '1/XS', '2/S', '3/M', '4/L', '5/XL', '6/XXL', '7/3XL', '8/4XL'],
+            bibShorts: ['0/XXS', '1/XS', '2/S', '3/M', '4/L', '5/XL', '6/XXL', '7/3XL', '8/4XL'],
+            jacket: ['0/XXS', '1/XS', '2/S', '3/M', '4/L', '5/XL', '6/XXL', '7/3XL', '8/4XL'],
+            windstopper: ['0/XXS', '1/XS', '2/S', '3/M', '4/L', '5/XL', '6/XXL', '7/3XL', '8/4XL'],
+            warmers: ['0/XXS', '1/XS', '2/S', '3/M', '4/L', '5/XL', '6/XXL', '7/3XL', '8/4XL']
+        };
+
+        // Image mapping for items
+        const itemImages = {
+            'Jersey ELITE 25 | STRIPES': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10004462/1753277131/n51072-ms25-1-1753277131.png',
+            'Bib Shorts ELITE T3 | Lycra POWER FP': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003128/1731671858/n60069-ma89_01-1731671859.png',
+            'Jack PRO 21 | W&W Rainex': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/16982/1748847358/n50251-ml21_01-1697625293-1726244464-1748847358.png',
+            'Windstopper ELITE 42 | W&W Mission Flow/net': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003339/1729079805/n50126-mn42-1-1729079805.png',
+            'Summer Jersey PRO 43 | VERANO': 'C:\\Users\\apeeters\\Downloads\\n50074-ms43-1-1753276460.png',
+            'Long Sleeve Jersey ELITE 25 | ANDORRA': 'C:\\Users\\apeeters\\Downloads\\n50057-ml25-1-1753277234.png',
+            'KALAS Z4 | Arm Warmers | Roubaix': 'C:\\Users\\apeeters\\Downloads\\4012-551x-1725447602.png',
+            'KALAS Z4 | Leg Warmers | Roubaix': 'C:\\Users\\apeeters\\Downloads\\4034-551x-1-1725447704.png'
+        };
+
+        function getSizeOptionsForItem(itemName) {
+            if (itemName.includes('Jersey') || itemName.includes('Fietsshirt')) {
+                return sizeOptions.jersey;
+            } else if (itemName.includes('Bib Shorts') || itemName.includes('Fietsbroek')) {
+                return sizeOptions.bibShorts;
+            } else if (itemName.includes('Jack')) {
+                return sizeOptions.jacket;
+            } else if (itemName.includes('Windstopper')) {
+                return sizeOptions.windstopper;
+            } else if (itemName.includes('Warmers') || itemName.includes('stukken')) {
+                return sizeOptions.warmers;
+            }
+            return sizeOptions.jersey; // default
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Load registration data and generate size selectors
+        document.addEventListener('DOMContentLoaded', function() {
+            const registrationDataStr = sessionStorage.getItem('registrationData');
+
+            if (!registrationDataStr) {
+                alert('No registration data found. Redirecting to registration form.');
+                window.location.href = 'ahlstrom-event-registration.html';
+                return;
+            }
+
+            const registrationData = JSON.parse(registrationDataStr);
+            const container = document.getElementById('sizeItemsContainer');
+
+            if (!registrationData.outfitItems || registrationData.outfitItems.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No outfit items selected.</p>';
+                return;
+            }
+
+            // Generate size selectors for each item
+            registrationData.outfitItems.forEach((outfitItem, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'size-item';
+
+                const header = document.createElement('div');
+                header.className = 'size-item-header';
+
+                // Add product image
+                const img = document.createElement('img');
+                img.className = 'size-item-image';
+                img.src = itemImages[outfitItem.item] || 'https://via.placeholder.com/60x60/682E6C/FFFFFF?text=Item';
+                img.alt = outfitItem.item;
+                header.appendChild(img);
+
+                // Add item name with gender
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'size-item-name';
+                nameSpan.textContent = `${outfitItem.item} (${outfitItem.gender})`;
+                header.appendChild(nameSpan);
+
+                itemDiv.appendChild(header);
+
+                const selectorsDiv = document.createElement('div');
+                selectorsDiv.className = 'size-selectors';
+
+                const sizes = getSizeOptionsForItem(outfitItem.item);
+
+                // Create size selector for each quantity
+                for (let i = 0; i < outfitItem.quantity; i++) {
+                    const row = document.createElement('div');
+                    row.className = 'size-selector-row';
+
+                    const label = document.createElement('label');
+                    label.textContent = outfitItem.quantity > 1 ? `Item ${i + 1}:` : 'Size:';
+                    row.appendChild(label);
+
+                    const select = document.createElement('select');
+                    select.name = `size_${index}_${i}`;
+                    select.required = true;
+
+                    // Add default option
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.textContent = '-- Select Size --';
+                    select.appendChild(defaultOption);
+
+                    // Add size options
+                    sizes.forEach(size => {
+                        const option = document.createElement('option');
+                        option.value = size;
+                        option.textContent = size;
+                        select.appendChild(option);
+                    });
+
+                    row.appendChild(select);
+                    selectorsDiv.appendChild(row);
+                }
+
+                itemDiv.appendChild(selectorsDiv);
+                container.appendChild(itemDiv);
+            });
+        });
+
+        // Handle form submission
+        document.getElementById('sizeSelectionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const registrationData = JSON.parse(sessionStorage.getItem('registrationData'));
+            const formData = new FormData(this);
+
+            // Collect all size selections
+            const itemsWithSizes = [];
+            registrationData.outfitItems.forEach((outfitItem, index) => {
+                const sizes = [];
+                for (let i = 0; i < outfitItem.quantity; i++) {
+                    const sizeValue = formData.get(`size_${index}_${i}`);
+                    sizes.push(sizeValue);
+                }
+                itemsWithSizes.push({
+                    item: outfitItem.item,
+                    quantity: outfitItem.quantity,
+                    sizes: sizes,
+                    gender: outfitItem.gender
+                });
+            });
+
+            const updatedData = {
+                ...registrationData,
+                outfitItems: itemsWithSizes
+            };
+
+            // Store updated data in sessionStorage
+            sessionStorage.setItem('registrationData', JSON.stringify(updatedData));
+
+            // Redirect to verification page
+            window.location.href = 'ahlstrom-event-verification.html';
+        });
+    </script>
+</body>
+</html>

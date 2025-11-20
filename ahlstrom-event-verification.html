@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Registration - Ahlstrom Cycling Event</title>
+    <link href="https://fonts.cdnfonts.com/css/hurme-geometric-sans-1" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hurme Geometric Sans 1', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #682E6C 0%, #F05323 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #682E6C;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #F05323;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .warning-box strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #682E6C;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #682E6C;
+        }
+
+        .section h2 {
+            color: #682E6C;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #682E6C;
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 24px;
+            font-size: 14px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #555;
+            min-width: 150px;
+        }
+
+        .info-value {
+            color: #333;
+            flex: 1;
+        }
+
+        .outfit-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #F05323;
+        }
+
+        .outfit-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .outfit-item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .outfit-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #f5f5f5;
+        }
+
+        .outfit-item-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+            flex: 1;
+        }
+
+        .outfit-item-details {
+            padding-left: 65px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .size-list {
+            margin-top: 5px;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            text-align: center;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .back-button {
+            background: white;
+            color: #682E6C;
+            border: 2px solid #682E6C;
+        }
+
+        .back-button:hover {
+            background: #682E6C;
+            color: white;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #682E6C 0%, #F05323 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(104, 46, 108, 0.4);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(104, 46, 108, 0.6);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-message h3 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .info-row {
+                flex-direction: column;
+            }
+
+            .info-label {
+                margin-bottom: 5px;
+            }
+
+            .submit-section {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Verify Your Registration</h1>
+            <p>Step 3 of 3</p>
+        </div>
+
+        <div class="warning-box">
+            <strong>Please Review Your Selections Carefully</strong>
+            Please verify that all your selected answers are correct. Once you submit the registration, you commit to purchasing the outfit items and sizes you've selected. Your participation helps us coordinate team logistics and finalize orders with our suppliers.
+        </div>
+
+        <div id="verificationContainer">
+            <!-- Personal Information -->
+            <div class="section">
+                <h2>Personal Information</h2>
+                <div class="info-row">
+                    <span class="info-label">First Name:</span>
+                    <span class="info-value" id="displayFirstName"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Last Name:</span>
+                    <span class="info-value" id="displayLastName"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value" id="displayEmail"></span>
+                </div>
+            </div>
+
+            <!-- Hotel Accommodation -->
+            <div class="section">
+                <h2>Hotel Accommodation</h2>
+                <div class="info-row">
+                    <span class="info-value" id="displayHotel"></span>
+                </div>
+            </div>
+
+            <!-- Dinner -->
+            <div class="section">
+                <h2>Dinner</h2>
+                <div class="info-row">
+                    <span class="info-value" id="displayDinner"></span>
+                </div>
+            </div>
+
+            <!-- Outfit Items -->
+            <div class="section" id="outfitSection">
+                <h2>Outfit Items & Sizes</h2>
+                <div id="displayOutfitItems">
+                    <!-- Outfit items will be dynamically generated here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="submit-section">
+            <button type="button" class="back-button" onclick="goBack()">← Back</button>
+            <button type="button" class="submit-button" onclick="submitRegistration()">Submit Registration</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h3>✅ Registration Successful!</h3>
+            <p>Thank you for registering for the Ahlstrom Cycling Event. You will receive a confirmation email shortly.</p>
+        </div>
+    </div>
+
+    <script>
+        // Image mapping for items
+        const itemImages = {
+            'Jersey ELITE 25 | STRIPES': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10004462/1753277131/n51072-ms25-1-1753277131.png',
+            'Bib Shorts ELITE T3 | Lycra POWER FP': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003128/1731671858/n60069-ma89_01-1731671859.png',
+            'Jack PRO 21 | W&W Rainex': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/16982/1748847358/n50251-ml21_01-1697625293-1726244464-1748847358.png',
+            'Windstopper ELITE 42 | W&W Mission Flow/net': 'https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003339/1729079805/n50126-mn42-1-1729079805.png',
+            'Summer Jersey PRO 43 | VERANO': 'C:\\Users\\apeeters\\Downloads\\n50074-ms43-1-1753276460.png',
+            'Long Sleeve Jersey ELITE 25 | ANDORRA': 'C:\\Users\\apeeters\\Downloads\\n50057-ml25-1-1753277234.png',
+            'KALAS Z4 | Arm Warmers | Roubaix': 'C:\\Users\\apeeters\\Downloads\\4012-551x-1725447602.png',
+            'KALAS Z4 | Leg Warmers | Roubaix': 'C:\\Users\\apeeters\\Downloads\\4034-551x-1-1725447704.png'
+        };
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Load registration data and display
+        document.addEventListener('DOMContentLoaded', function() {
+            const registrationDataStr = sessionStorage.getItem('registrationData');
+
+            if (!registrationDataStr) {
+                alert('No registration data found. Redirecting to registration form.');
+                window.location.href = 'ahlstrom-event-registration.html';
+                return;
+            }
+
+            const data = JSON.parse(registrationDataStr);
+
+            // Display personal information
+            document.getElementById('displayFirstName').textContent = data.firstName;
+            document.getElementById('displayLastName').textContent = data.lastName;
+            document.getElementById('displayEmail').textContent = data.email;
+
+            // Display hotel selection
+            const hotelTexts = {
+                'no': 'No hotel accommodation needed',
+                '1night': 'Yes: Check-in on Friday April 24, 2026, and check-out Saturday April 25, 2026 (1 night)',
+                '2nights': 'Yes: Check-in on Friday April 24, 2026, and check-out Sunday April 26, 2026 (2 nights)'
+            };
+            document.getElementById('displayHotel').textContent = hotelTexts[data.hotel] || data.hotel;
+
+            // Display dinner selection
+            const dinnerTexts = {
+                'friday': 'Friday evening dinner',
+                'saturday': 'Saturday evening dinner',
+                'none': 'No dinner participation'
+            };
+            const dinnerDisplay = data.dinner.map(d => dinnerTexts[d] || d).join(', ');
+            document.getElementById('displayDinner').textContent = dinnerDisplay;
+
+            // Display outfit items with sizes
+            const outfitContainer = document.getElementById('displayOutfitItems');
+
+            if (!data.outfitItems || data.outfitItems.length === 0) {
+                outfitContainer.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No outfit items selected.</p>';
+                return;
+            }
+
+            data.outfitItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'outfit-item';
+
+                // Header with image and name
+                const header = document.createElement('div');
+                header.className = 'outfit-item-header';
+
+                const img = document.createElement('img');
+                img.className = 'outfit-item-image';
+                img.src = itemImages[item.item] || 'https://via.placeholder.com/50x50/682E6C/FFFFFF?text=Item';
+                img.alt = item.item;
+                header.appendChild(img);
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'outfit-item-name';
+                nameSpan.textContent = `${item.item} (${item.gender})`;
+                header.appendChild(nameSpan);
+
+                itemDiv.appendChild(header);
+
+                // Details
+                const details = document.createElement('div');
+                details.className = 'outfit-item-details';
+
+                const quantity = document.createElement('div');
+                quantity.textContent = `Quantity: ${item.quantity}`;
+                details.appendChild(quantity);
+
+                const sizeList = document.createElement('div');
+                sizeList.className = 'size-list';
+                if (item.sizes && item.sizes.length > 0) {
+                    if (item.sizes.length === 1) {
+                        sizeList.textContent = `Size: ${item.sizes[0]}`;
+                    } else {
+                        sizeList.textContent = `Sizes: ${item.sizes.join(', ')}`;
+                    }
+                }
+                details.appendChild(sizeList);
+
+                itemDiv.appendChild(details);
+                outfitContainer.appendChild(itemDiv);
+            });
+        });
+
+        function submitRegistration() {
+            const registrationData = JSON.parse(sessionStorage.getItem('registrationData'));
+
+            // Add submission timestamp
+            const finalData = {
+                ...registrationData,
+                submittedAt: new Date().toISOString()
+            };
+
+            console.log('Final Registration Data:', finalData);
+            console.log('JSON Format:', JSON.stringify(finalData, null, 2));
+
+            // Create downloadable JSON
+            const dataStr = JSON.stringify(finalData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `registration-${finalData.firstName}-${finalData.lastName}-${Date.now()}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+
+            // Clear session storage
+            sessionStorage.removeItem('registrationData');
+
+            // Disable buttons
+            document.querySelector('.back-button').disabled = true;
+            document.querySelector('.submit-button').disabled = true;
+        }
+    </script>
+</body>
+</html>

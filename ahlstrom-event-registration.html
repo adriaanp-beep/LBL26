@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahlstrom Cycling Event Registration</title>
+    <link href="https://fonts.cdnfonts.com/css/hurme-geometric-sans-1" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hurme Geometric Sans 1', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #682E6C 0%, #F05323 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #682E6C;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h2 {
+            color: #682E6C;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-section h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: #682E6C;
+            margin-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #682E6C;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: #682E6C;
+            background: #f9f5f9;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-option:hover {
+            border-color: #682E6C;
+            background: #f9f5f9;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 2px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-option label {
+            cursor: pointer;
+            margin: 0;
+            flex: 1;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 10px;
+            margin-top: 3px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-option.selected {
+            border-color: #682E6C;
+            background: #f5ebf5;
+        }
+
+        .outfit-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .outfit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.3s;
+            gap: 15px;
+        }
+
+        .outfit-item:hover {
+            border-color: #682E6C;
+            background: #f9f5f9;
+        }
+
+        .outfit-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #f5f5f5;
+        }
+
+        .outfit-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .outfit-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        .outfit-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #682E6C;
+            margin-right: 15px;
+        }
+
+        .quantity-select {
+            width: 70px;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .quantity-select:focus {
+            outline: none;
+            border-color: #682E6C;
+        }
+
+        .quantity-select:hover {
+            border-color: #682E6C;
+        }
+
+        .color-palette-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .gender-section {
+            margin-top: 30px;
+        }
+
+        .gender-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #682E6C;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #682E6C;
+        }
+
+        .info-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .free-item {
+            color: #28a745;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .paid-item {
+            color: #F05323;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #682E6C 0%, #F05323 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(104, 46, 108, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(104, 46, 108, 0.6);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-message h3 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Join Team Ahlstrom in the<br>Liège-Bastogne-Liège Challenge</h1>
+            <p>April 25, 2026</p>
+        </div>
+
+        <form id="registrationForm">
+            <!-- Registration Deadline -->
+            <div style="background: #fff5f5; border-left: 4px solid #682E6C; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <p style="margin: 0; color: #333; font-size: 16px; line-height: 1.6;">
+                    Please complete this registration form by <strong>December 15, 2025</strong> to secure your hotel accommodation and place your order for the Ahlstrom cycling outfit.
+                </p>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h2>Personal Information</h2>
+
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Ahlstrom email address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <!-- Hotel Accommodation -->
+            <div class="form-section">
+                <h2>Hotel Accommodation</h2>
+                <p style="margin-bottom: 10px; color: #555; line-height: 1.6;">Ahlstrom will help book your accommodation at MyHotel in Malmedy, subject to availability.</p>
+                <p style="margin-bottom: 15px; color: #555; line-height: 1.6; font-style: italic;">The cost of the hotel reservation is to be paid by the participant. The estimated price is approximately €100 per night.</p>
+                <label>Do you need a hotel room for the event? <span class="required">*</span></label>
+
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="hotel-no" name="hotel" value="no" required>
+                        <label for="hotel-no">No need</label>
+                    </div>
+
+                    <div class="radio-option">
+                        <input type="radio" id="hotel-1night" name="hotel" value="1night">
+                        <label for="hotel-1night">Yes: Check-in on Friday April 24, 2026, and check-out Saturday April 25, 2026 (1 night)</label>
+                    </div>
+
+                    <div class="radio-option">
+                        <input type="radio" id="hotel-2nights" name="hotel" value="2nights">
+                        <label for="hotel-2nights">Yes: Check-in on Friday April 24, 2026, and check-out Sunday April 26, 2026 (2 nights)</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dinner -->
+            <div class="form-section">
+                <h2>Dinner</h2>
+                <p style="margin-bottom: 15px; color: #555; line-height: 1.6;">
+                    We're planning to organize team dinners on the evening before and after the event. Participation is optional, and the cost is to be covered by each participant.
+                </p>
+                <label>Would you like to join us for dinner? <span class="required">*</span></label>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="dinner-friday" name="dinner" value="friday">
+                        <label for="dinner-friday">I would like to join dinner on Friday evening</label>
+                    </div>
+
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="dinner-saturday" name="dinner" value="saturday">
+                        <label for="dinner-saturday">I would like to join dinner on Saturday evening</label>
+                    </div>
+
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="dinner-none" name="dinner" value="none">
+                        <label for="dinner-none">No need for dinner</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cycling Outfit -->
+            <div class="form-section">
+                <h2>Ahlstrom Themed Cycling Outfit</h2>
+
+                <img src="C:\Users\apeeters\Downloads\3D_2.png" alt="Ahlstrom Color Palette" class="color-palette-image">
+
+                <p style="margin-bottom: 15px; color: #555; line-height: 1.6;">
+                    Ride with Team Ahlstrom in style! We've created a custom cycling outfit featuring our company colors and branding, manufactured by <strong>Kalas</strong> – the trusted brand of choice for world-class cyclists including <strong>Mathieu van der Poel</strong> and <strong>Jasper Philipsen</strong>.
+                </p>
+                <p style="margin-bottom: 15px; color: #555; line-height: 1.6;">
+                    Order one or more items from the collection below. <strong>Friends and family are also welcome to order</strong>, giving them the opportunity to ride in professional-grade gear with an eye-catching design.
+                </p>
+                <p style="margin-bottom: 15px; color: #555; line-height: 1.6; font-style: italic;">
+                    The image above is for illustration purposes only. The actual bib shorts, arm warmers, and leg warmers also feature the purple team colors.
+                </p>
+
+                <div class="info-note">
+                    <strong>Note:</strong> Thanks to Ahlstrom, the cost of 1 jersey, 1 windstopper, and 1 pair of arm warmers is covered. Additional items are to be paid by the participant.
+                </div>
+
+                <!-- Men's Section -->
+                <div class="gender-section">
+                    <h3 class="gender-header">Men</h3>
+                    <div class="outfit-items">
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10004462/1753277131/n51072-ms25-1-1753277131.png" alt="Jersey ELITE 25" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Jersey<br>ELITE 25 | STRIPES</span>
+                            <span class="free-item">✓ FREE (1x)</span>
+                        </div>
+                        <span class="outfit-price">€59,50</span>
+                        <select id="item1" name="item1" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003128/1731671858/n60069-ma89_01-1731671859.png" alt="Bib Shorts ELITE T3" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Bib Shorts ELITE T3 | Lycra<br>POWER FP</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€109,50</span>
+                        <select id="item2" name="item2" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/16982/1748847358/n50251-ml21_01-1697625293-1726244464-1748847358.png" alt="Jack PRO 21" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Jack PRO 21 | W&W Rainex</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€139,00</span>
+                        <select id="item3" name="item3" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003339/1729079805/n50126-mn42-1-1729079805.png" alt="Windstopper ELITE 42" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Windstopper ELITE 42 | W&W<br>Mission Flow/net</span>
+                            <span class="free-item">✓ FREE (1x)</span>
+                        </div>
+                        <span class="outfit-price">€62,50</span>
+                        <select id="item4" name="item4" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\n50074-ms43-1-1753276460.png" alt="Summer Jersey PRO 43" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Summer Jersey PRO 43 | VERANO</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€89,00</span>
+                        <select id="item5" name="item5" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\n50057-ml25-1-1753277234.png" alt="Long Sleeve Jersey" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Long Sleeve Jersey ELITE<br>25 | ANDORRA</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€64,50</span>
+                        <select id="item6" name="item6" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\4012-551x-1725447602.png" alt="KALAS Z4 Arm Warmers" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">KALAS Z4 | Arm Warmers |<br>Roubaix</span>
+                            <span class="free-item">✓ FREE (1x)</span>
+                        </div>
+                        <span class="outfit-price">€24,71</span>
+                        <select id="item7" name="item7" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\4034-551x-1-1725447704.png" alt="KALAS Z4 Leg Warmers" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">KALAS Z4 | Leg Warmers |<br>Roubaix</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€32,98</span>
+                        <select id="item8" name="item8" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Women's Section -->
+                <div class="gender-section">
+                    <h3 class="gender-header">Women</h3>
+                    <div class="outfit-items">
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10004462/1753277131/n51072-ms25-1-1753277131.png" alt="Jersey ELITE 25" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Jersey<br>ELITE 25 | STRIPES</span>
+                            <span class="free-item">✓ FREE (1x)</span>
+                        </div>
+                        <span class="outfit-price">€59,50</span>
+                        <select id="item9" name="item9" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003128/1731671858/n60069-ma89_01-1731671859.png" alt="Bib Shorts ELITE T3" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Bib Shorts ELITE T3 | Lycra<br>POWER FP</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€109,50</span>
+                        <select id="item10" name="item10" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/16982/1748847358/n50251-ml21_01-1697625293-1726244464-1748847358.png" alt="Jack PRO 21" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Jack PRO 21 | W&W Rainex</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€139,00</span>
+                        <select id="item11" name="item11" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="https://cdn.kalas.cz/data/cache/thumb_720-916-12/products/10003339/1729079805/n50126-mn42-1-1729079805.png" alt="Windstopper ELITE 42" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Windstopper ELITE 42 | W&W<br>Mission Flow/net</span>
+                            <span class="free-item">✓ FREE (1x)</span>
+                        </div>
+                        <span class="outfit-price">€62,50</span>
+                        <select id="item12" name="item12" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\n50074-ms43-1-1753276460.png" alt="Summer Jersey PRO 43" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Summer Jersey PRO 43 | VERANO</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€89,00</span>
+                        <select id="item13" name="item13" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\n50057-ml25-1-1753277234.png" alt="Long Sleeve Jersey" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">Long Sleeve Jersey ELITE<br>25 | ANDORRA</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€64,50</span>
+                        <select id="item14" name="item14" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\4012-551x-1725447602.png" alt="KALAS Z4 Arm Warmers" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">KALAS Z4 | Arm Warmers |<br>Roubaix</span>
+                            <span class="free-item">✓ FREE (1x)</span>
+                        </div>
+                        <span class="outfit-price">€24,71</span>
+                        <select id="item15" name="item15" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+
+                    <div class="outfit-item">
+                        <img src="C:\Users\apeeters\Downloads\4034-551x-1-1725447704.png" alt="KALAS Z4 Leg Warmers" class="outfit-item-image">
+                        <div class="outfit-item-info">
+                            <span class="outfit-name">KALAS Z4 | Leg Warmers |<br>Roubaix</span>
+                            <span class="paid-item">● Participant pays</span>
+                        </div>
+                        <span class="outfit-price">€32,98</span>
+                        <select id="item16" name="item16" class="quantity-select">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <p style="margin-bottom: 20px; color: #555; font-size: 14px; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <strong>Important:</strong> Please review your selected items carefully.
+                </p>
+                <button type="submit">Next Step: Select Outfit Sizes</button>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <h3>✅ Registration Successful!</h3>
+                <p>Thank you for registering for the Ahlstrom Cycling Event. You will receive a confirmation email shortly.</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Add visual feedback for radio button selection
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+
+                // Remove selected class from all options in this group
+                document.querySelectorAll('input[name="' + radio.name + '"]').forEach(r => {
+                    r.closest('.radio-option').classList.remove('selected');
+                });
+
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+
+        // Add visual feedback for checkbox selection
+        document.querySelectorAll('.checkbox-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'INPUT') {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    checkbox.dispatchEvent(new Event('change'));
+                }
+            });
+        });
+
+        // Handle dinner checkbox logic
+        const dinnerCheckboxes = document.querySelectorAll('input[name="dinner"]');
+        dinnerCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.value === 'none' && this.checked) {
+                    // Uncheck Friday and Saturday if "No need" is selected
+                    document.getElementById('dinner-friday').checked = false;
+                    document.getElementById('dinner-saturday').checked = false;
+                } else if (this.value !== 'none' && this.checked) {
+                    // Uncheck "No need" if Friday or Saturday is selected
+                    document.getElementById('dinner-none').checked = false;
+                }
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect outfit items with quantities
+            const outfitItems = [];
+            const itemNames = [
+                'Jersey ELITE 25 | STRIPES',
+                'Bib Shorts ELITE T3 | Lycra POWER FP',
+                'Jack PRO 21 | W&W Rainex',
+                'Windstopper ELITE 42 | W&W Mission Flow/net',
+                'Summer Jersey PRO 43 | VERANO',
+                'Long Sleeve Jersey ELITE 25 | ANDORRA',
+                'KALAS Z4 | Arm Warmers | Roubaix',
+                'KALAS Z4 | Leg Warmers | Roubaix'
+            ];
+
+            // Men's items (item1-item8)
+            for (let i = 1; i <= 8; i++) {
+                const quantity = parseInt(document.getElementById(`item${i}`).value);
+                if (quantity > 0) {
+                    outfitItems.push({
+                        item: itemNames[i - 1],
+                        quantity: quantity,
+                        gender: 'Men'
+                    });
+                }
+            }
+
+            // Women's items (item9-item16)
+            for (let i = 9; i <= 16; i++) {
+                const quantity = parseInt(document.getElementById(`item${i}`).value);
+                if (quantity > 0) {
+                    outfitItems.push({
+                        item: itemNames[i - 9],
+                        quantity: quantity,
+                        gender: 'Women'
+                    });
+                }
+            }
+
+            // Collect dinner preferences
+            const dinnerPreferences = [];
+            document.querySelectorAll('input[name="dinner"]:checked').forEach(checkbox => {
+                dinnerPreferences.push(checkbox.value);
+            });
+
+            // Validate that at least one dinner option is selected
+            if (dinnerPreferences.length === 0) {
+                alert('Please select your dinner preference.');
+                return;
+            }
+
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                hotel: document.querySelector('input[name="hotel"]:checked').value,
+                dinner: dinnerPreferences,
+                outfitItems: outfitItems
+            };
+
+            // Log the data (in production, this would be sent to a server)
+            console.log('Registration Data:', formData);
+            console.log('JSON Format:', JSON.stringify(formData, null, 2));
+
+            // Store data in sessionStorage to pass to next page
+            sessionStorage.setItem('registrationData', JSON.stringify(formData));
+
+            // Redirect to size selection page
+            window.location.href = 'ahlstrom-event-size-selection.html';
+        });
+
+        // Initialize radio state on page load
+        document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+            radio.closest('.radio-option').classList.add('selected');
+        });
+    </script>
+</body>
+</html>
